@@ -2,33 +2,69 @@
 import { test, expect } from '@playwright/test';
 let baseURL: string = 'http://localhost:3000/users';
 
-test.describe('User management API', () => {
+test.describe('User management API for empty users', () => {
 
-    test('all users: should return empty array when no users', async ({ request }) => {
+    test('GET/ - should return empty array when no users', async ({ request }) => {
         const response = await request.get(`${baseURL}`);
         expect(response.status()).toBe(200);
         const responseBody = await response.text()
         expect(responseBody).toBe('[]');
     });
+});
 
-    test('find user: should return a user by ID', async ({ request }) => {
+
+    test.describe('User management API for existing users', () => {
+
+    test.skip('GET /:id -  should return a user by ID', async ({ request }) => {
+        const response = await request.get(`${baseURL}`+'/82');
+        expect(response.status()).toBe(200);
+        const responseBody = await response.json()
+        expect(responseBody.id).toBe(82);
+    });
+
+    test.skip('GET /:id - should return 404 if user not found', async ({ request }) => {
+        const response = await request.get(`${baseURL}`+'/87');
+        expect(response.status()).toBe(404);
 
     });
 
-    test('find user: should return 404 if user not found', async ({ request }) => {
+    test('POST / - should add a new user', async ({ request }) => {
+       //creation
+        const responseUserCreation = await request.post(`${baseURL}`);
+        expect(responseUserCreation.status()).toBe(201);
+        const responseBodyUserCreation = await responseUserCreation.json()
+        expect(responseBodyUserCreation.id).toBeDefined();
+
 
     });
 
-    test('create user: should add a new user', async ({ request }) => {
-
+    test('DELETE /:ID - should delete a user by ID', async ({ request }) => {
+        const responseUserCreation = await request.post(`${baseURL}`);
+        expect(responseUserCreation.status()).toBe(201);
+        const responseBodyUserCreation = await responseUserCreation.json()
+        expect(responseBodyUserCreation.id).toBeDefined();
+        const userId = responseBodyUserCreation.id
+        // deleting
+        const response = await request.delete(`${baseURL}`+ '/' + userId);
+        expect(response.status()).toBe(200);
     });
 
-    test('delete user: should delete a user by ID', async ({ request }) => {
+    test('DELETE /:id - should return 404 if user not found', async ({ request }) => {
+        // create id
+        const responseUserCreation = await request.post(`${baseURL}`);
+        expect(responseUserCreation.status()).toBe(201);
+        const responseBodyUserCreation = await responseUserCreation.json()
+        expect(responseBodyUserCreation.id).toBeDefined();
+        const userId = responseBodyUserCreation.id
+        //
 
-    });
+        // delete id
+        const responseDeletionOne = await request.delete(`${baseURL}`+ '/' + userId);
+        expect(responseDeletionOne.status()).toBe(200);
 
-    test('delete user: should return 404 if user not found', async ({ request }) => {
-
+        // delete id
+        const responseDelectionTwo = await request.delete(`${baseURL}`+ '/' + userId);
+        expect(responseDelectionTwo.status()).toBe(404);
     });
 
 
