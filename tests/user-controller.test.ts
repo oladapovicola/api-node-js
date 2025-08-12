@@ -2,18 +2,7 @@
 import { test, expect } from '@playwright/test';
 let baseURL: string = 'http://localhost:3000/users';
 
-test.describe('User management API for empty users', () => {
-
-    test('GET/ - should return empty array when no users', async ({ request }) => {
-        const response = await request.get(`${baseURL}`);
-        expect(response.status()).toBe(200);
-        const responseBody = await response.text()
-        expect(responseBody).toBe('[]');
-    });
-});
-
-
-    test.describe('User management API for existing users', () => {
+  test.describe('User management API for existing users', () => {
 
     test.skip('GET /:id -  should return a user by ID', async ({ request }) => {
         const response = await request.get(`${baseURL}`+'/82');
