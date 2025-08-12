@@ -48,7 +48,7 @@ test.describe('User management API with loop', () => {
         expect(responseBody).toBe('[]');
     });
 
-    test('Should create 3 users and return exactly 3 users when retrieving all users', async ({ request }) => {
+    test('Should create 3 user and return exactly 3 users when retrieving all users', async ({ request }) => {
 
         //create two users
         await request.post(`${baseURL}`);
